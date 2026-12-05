@@ -1,3 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
+
+# Create FastAPI application
+app = FastAPI()
