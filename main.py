@@ -17,3 +17,5 @@ model = LinearRegression()
 model.fit(X, y)
 # Save model
 joblib.dump(model, "model.pkl")
+
+print("Model trained and saved successfully!")
