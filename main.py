@@ -7,3 +7,7 @@ app = FastAPI()
 
 # Load trained model
 model = joblib.load("model.pkl")
+
+# Define input schema
+class HouseData(BaseModel):
+    area: float
