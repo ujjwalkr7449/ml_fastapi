@@ -15,3 +15,5 @@ model = LinearRegression()
 
 # Train model
 model.fit(X, y)
+# Save model
+joblib.dump(model, "model.pkl")
