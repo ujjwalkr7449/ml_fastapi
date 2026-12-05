@@ -18,3 +18,18 @@ def home():
     return {"message": "ML Prediction API is running"}
 
 # Prediction endpoint
+@app.post("/predict")
+def predict(data: HouseData):
+
+    # Get input
+    area = data.area
+
+    # Make prediction
+    prediction = model.predict([[area]])
+
+    # Return result
+    return {
+        "area": area,
+        "predicted_price": round(float(prediction[0]), 2)
+    }
+
