@@ -11,3 +11,8 @@ model = joblib.load("model.pkl")
 # Define input schema
 class HouseData(BaseModel):
     area: float
+    
+# Home route
+@app.get("/")
+def home():
+    return {"message": "ML Prediction API is running"}
