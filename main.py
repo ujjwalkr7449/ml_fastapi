@@ -4,3 +4,6 @@ import joblib
 
 # Create FastAPI application
 app = FastAPI()
+
+# Load trained model
+model = joblib.load("model.pkl")
