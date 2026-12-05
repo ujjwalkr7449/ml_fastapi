@@ -16,3 +16,5 @@ class HouseData(BaseModel):
 @app.get("/")
 def home():
     return {"message": "ML Prediction API is running"}
+
+# Prediction endpoint
