@@ -52,4 +52,22 @@ def save_prediction(request_id, area, prediction):
             """,
             (request_id, area, prediction, MODEL_VERSION)
         )
+        
+# Load model when app starts
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    global model
+
+    if not MODEL_PATH.exists():
+        raise RuntimeError("Model file not found. Train the model first.")
+
+    model = joblib.load(MODEL_PATH)
+    init_db()
+
+    logger.info("ML model loaded successfully")
+
+    yield
+
+    logger.info("API shutting down")
     
