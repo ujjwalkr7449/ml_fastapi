@@ -70,4 +70,14 @@ async def lifespan(app: FastAPI):
     yield
 
     logger.info("API shutting down")
+# -----------------------------
+# FastAPI application
+# -----------------------------
+
+app = FastAPI(
+    title="ML Prediction API",
+    description="Production-style House Price Prediction API",
+    version=MODEL_VERSION,
+    lifespan=lifespan
+)
     
