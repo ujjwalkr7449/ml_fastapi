@@ -1,6 +1,12 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+from contextlib import asynccontextmanager
+from pathlib import Path
+import sqlite3
 import joblib
+import logging
+import uuid
 
 # Create FastAPI application
 app = FastAPI()
