@@ -19,3 +19,11 @@ DB_PATH = BASE_DIR / "predictions.db"
 MODEL_VERSION = "1.0.0"
 model = None
 
+# Logging configuration
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
