@@ -27,3 +27,29 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
+# -----------------------------
+# Database
+# -----------------------------
+
+def init_db():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS predictions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                request_id TEXT,
+                area REAL,
+                prediction REAL,
+                model_version TEXT
+            )
+        """)
+def save_prediction(request_id, area, prediction):
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute(
+            """
+            INSERT INTO predictions
+            (request_id, area, prediction, model_version)
+            VALUES (?, ?, ?, ?)
+            """,
+            (request_id, area, prediction, MODEL_VERSION)
+        )
+    
