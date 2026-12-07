@@ -142,6 +142,18 @@ def health():
         "status": "healthy" if model is not None else "unavailable",
         "model_loaded": model is not None
     }
+# -----------------------------
+# Model information
+# -----------------------------
 
+@app.get("/model-info")
+def model_info():
+    get_model()
+
+    return {
+        "model_name": "Linear Regression",
+        "model_version": MODEL_VERSION,
+        "framework": "Scikit-learn"
+    }
 
 
