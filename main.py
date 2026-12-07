@@ -94,6 +94,17 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
+# -----------------------------
+# Input schemas
+# -----------------------------
+
+class HouseData(BaseModel):
+    area: float = Field(
+        gt=0,
+        le=100000,
+        description="House area in square feet"
+    )
+
 
 
 
