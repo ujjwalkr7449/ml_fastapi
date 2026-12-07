@@ -132,6 +132,16 @@ def home():
         "message": "ML Prediction API is running",
         "version": MODEL_VERSION
     }
+# -----------------------------
+# Health check
+# -----------------------------
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy" if model is not None else "unavailable",
+        "model_loaded": model is not None
+    }
 
 
 
