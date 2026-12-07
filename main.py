@@ -122,6 +122,16 @@ def get_model():
 
     return model
 
+# -----------------------------
+# Home endpoint
+# -----------------------------
+
+@app.get("/")
+def home():
+    return {
+        "message": "ML Prediction API is running",
+        "version": MODEL_VERSION
+    }
 
 
 
