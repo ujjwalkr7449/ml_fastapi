@@ -104,6 +104,23 @@ class HouseData(BaseModel):
         le=100000,
         description="House area in square feet"
     )
+class BatchHouseData(BaseModel):
+    areas: list[float] = Field(
+        min_length=1,
+        max_length=100
+    )
+# -----------------------------
+# Helper function
+# -----------------------------
+
+def get_model():
+    if model is None:
+        raise HTTPException(
+            status_code=503,
+            detail="ML model is not available"
+        )
+
+    return model
 
 
 
