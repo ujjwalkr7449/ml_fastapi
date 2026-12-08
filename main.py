@@ -155,5 +155,21 @@ def model_info():
         "model_version": MODEL_VERSION,
         "framework": "Scikit-learn"
     }
+    # -----------------------------
+# Batch prediction
+# -----------------------------
+
+@app.post("/predict/batch")
+def batch_predict(data: BatchHouseData):
+
+    ml_model = get_model()
+
+    if any(area <= 0 or area > 100000 for area in data.areas):
+        raise HTTPException(
+            status_code=422,
+            detail="Every area must be between 0 and 100000"
+        )
+    
+
 
 
