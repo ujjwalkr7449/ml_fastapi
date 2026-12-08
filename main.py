@@ -155,7 +155,7 @@ def model_info():
         "model_version": MODEL_VERSION,
         "framework": "Scikit-learn"
     }
-    # -----------------------------
+# -----------------------------
 # Batch prediction
 # -----------------------------
 
@@ -169,6 +169,19 @@ def batch_predict(data: BatchHouseData):
             status_code=422,
             detail="Every area must be between 0 and 100000"
         )
+    for area, result in zip(data.areas, results):
+            prediction = float(result)
+
+            save_prediction(
+                request_id,
+                area,
+                prediction
+            )
+
+            predictions.append({
+                "area": area,
+                "predicted_price": round(prediction, 2)
+            })
     
 
 
