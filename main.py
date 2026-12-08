@@ -182,6 +182,11 @@ def batch_predict(data: BatchHouseData):
                 "area": area,
                 "predicted_price": round(prediction, 2)
             })
+            return {
+            "request_id": request_id,
+            "predictions": predictions,
+            "model_version": MODEL_VERSION
+        }
     
 
 
