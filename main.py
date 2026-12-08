@@ -230,6 +230,10 @@ def prediction_history(limit: int = 10):
             """,
             (limit,)
         ).fetchall()
+         return {
+        "total": len(rows),
+        "history": [dict(row) for row in rows]
+    }
 
 
 
