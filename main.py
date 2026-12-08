@@ -207,5 +207,18 @@ def batch_predict(data: BatchHouseData):
             detail="Batch prediction failed"
         )
 
+# -----------------------------
+# Prediction history
+# -----------------------------
+
+@app.get("/history")
+def prediction_history(limit: int = 10):
+
+    if not 1 <= limit <= 100:
+        raise HTTPException(
+            status_code=422,
+            detail="Limit must be between 1 and 100"
+        )
+
 
 
