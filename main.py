@@ -169,7 +169,17 @@ def batch_predict(data: BatchHouseData):
             status_code=422,
             detail="Every area must be between 0 and 100000"
         )
-    for area, result in zip(data.areas, results):
+
+    try:
+        results = ml_model.predict(
+            [[area] for area in data.areas]
+        )
+
+        request_id = str(uuid.uuid4())
+
+        predictions = []
+
+        for area, result in zip(data.areas, results):
             prediction = float(result)
 
             save_prediction(
@@ -182,12 +192,20 @@ def batch_predict(data: BatchHouseData):
                 "area": area,
                 "predicted_price": round(prediction, 2)
             })
-            return {
+
+        return {
             "request_id": request_id,
             "predictions": predictions,
             "model_version": MODEL_VERSION
         }
-    
+
+    except Exception:
+        logger.exception("Batch prediction failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Batch prediction failed"
+        )
 
 
 
