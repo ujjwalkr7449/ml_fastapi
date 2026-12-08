@@ -219,6 +219,17 @@ def prediction_history(limit: int = 10):
             status_code=422,
             detail="Limit must be between 1 and 100"
         )
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+
+        rows = conn.execute(
+            """
+            SELECT * FROM predictions
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (limit,)
+        ).fetchall()
 
 
 
